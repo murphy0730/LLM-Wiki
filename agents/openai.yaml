@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Wiki"
+  short_description: "Build and maintain a personal knowledge base from raw sources"
+  default_prompt: "Use $llmwiki to turn raw sources into a long-lived markdown knowledge base with source pages, concept pages, chapter summaries, decision pages, and Obsidian-friendly structure."
