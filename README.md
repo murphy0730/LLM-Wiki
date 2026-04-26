@@ -6,6 +6,8 @@
 
 **Language:** [English](README.md) · [中文](README-zh.md)
 
+![LLM Wiki preview](assets/llmwiki-preview.svg)
+
 A distributable skill and starter template for people who want to turn books, articles, notes, and web pages into a maintainable markdown knowledge system instead of a pile of files.
 
 ---
@@ -78,16 +80,23 @@ To install **per-project** instead of globally, clone into `<project>/.claude/sk
 
 ### Option 2 — Codex CLI
 
-Codex CLI loads project rules from `AGENTS.md`. The clean pattern is to clone the skill once, then point at it from `AGENTS.md`.
+Codex can install this repository directly from GitHub with the built-in skill installer. This is the shortest tested path.
 
-**macOS / Linux:**
+```bash
+python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo murphy0730/LLM-Wiki \
+  --path . \
+  --name llmwiki
+```
+
+If your local Codex setup does not expose that helper script, fall back to a plain clone:
 
 ```bash
 mkdir -p ~/.codex/skills
 git clone https://github.com/murphy0730/LLM-Wiki.git ~/.codex/skills/llmwiki
 ```
 
-**Windows (PowerShell):**
+Windows PowerShell fallback:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills" | Out-Null
@@ -107,6 +116,8 @@ follow the rules in `~/.codex/skills/llmwiki/SKILL.md`
 ### Option 3 — OpenCode
 
 OpenCode reads project rules from `AGENTS.md` and per-user config from `~/.config/opencode/` (Linux/macOS) or `%APPDATA%\opencode\` (Windows).
+
+It also documents compatibility with Claude-style rule files and `~/.claude/skills`, but the explicit `AGENTS.md` + dedicated install path below is clearer and easier to debug.
 
 **macOS / Linux:**
 
@@ -153,7 +164,7 @@ Once the skill is installed, create a new wiki project from the starter template
 **macOS / Linux:**
 
 ```bash
-./scripts/init_llmwiki.sh ~/my-llmwiki
+bash ./scripts/init_llmwiki.sh ~/my-llmwiki
 ```
 
 **Windows (PowerShell):**
@@ -238,3 +249,7 @@ collect source -> extract -> inspect log -> recon -> ingest -> query -> lint
 - [`references/obsidian-setup.md`](references/obsidian-setup.md)
 
 The core rule is simple: do not treat the raw source as the final knowledge system. Compile it into maintainable pages.
+
+## License
+
+[MIT](LICENSE)

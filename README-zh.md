@@ -6,6 +6,8 @@
 
 **语言:** [English](README.md) · [中文](README-zh.md)
 
+![LLM Wiki 预览图](assets/llmwiki-preview.svg)
+
 一个可分发的 skill 和 starter 模板,适合想把书、文章、笔记、网页变成可维护的 markdown 知识系统(而不是一堆零散文件)的人。
 
 ---
@@ -78,16 +80,23 @@ git clone https://github.com/murphy0730/LLM-Wiki.git "$env:USERPROFILE\.claude\s
 
 ### 方式 2 —— Codex CLI
 
-Codex CLI 从 `AGENTS.md` 读取项目规则。推荐做法:把 skill clone 一份,然后在 `AGENTS.md` 里指过去。
+Codex 可以直接用内置的 GitHub skill 安装脚本把这个仓库装下来。这是我刚实际跑通的最短路径。
 
-**macOS / Linux:**
+```bash
+python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo murphy0730/LLM-Wiki \
+  --path . \
+  --name llmwiki
+```
+
+如果你本地的 Codex 环境没有暴露这个 helper script，再退回普通 clone:
 
 ```bash
 mkdir -p ~/.codex/skills
 git clone https://github.com/murphy0730/LLM-Wiki.git ~/.codex/skills/llmwiki
 ```
 
-**Windows (PowerShell):**
+Windows PowerShell 的 fallback:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills" | Out-Null
@@ -107,6 +116,8 @@ git clone https://github.com/murphy0730/LLM-Wiki.git "$env:USERPROFILE\.codex\sk
 ### 方式 3 —— OpenCode
 
 OpenCode 也用 `AGENTS.md` 读取项目规则,并把用户级配置放在 `~/.config/opencode/`(macOS/Linux)或 `%APPDATA%\opencode\`(Windows)。
+
+它的文档也提到兼容 Claude 风格的规则文件和 `~/.claude/skills`,但为了路径和行为更清楚,这里仍然推荐显式的 `AGENTS.md` + 独立安装目录方式。
 
 **macOS / Linux:**
 
@@ -153,7 +164,7 @@ skill 装好之后,用 starter 模板创建一个新的知识库目录:
 **macOS / Linux:**
 
 ```bash
-./scripts/init_llmwiki.sh ~/my-llmwiki
+bash ./scripts/init_llmwiki.sh ~/my-llmwiki
 ```
 
 **Windows (PowerShell):**
@@ -238,3 +249,7 @@ LLM-Wiki/
 - [`references/obsidian-setup.md`](references/obsidian-setup.md)
 
 核心原则只有一句:不要把原始源直接当成最终知识库,而要把它编译成可维护、可检索、可继续扩展的 wiki 页面。
+
+## 许可证
+
+[MIT](LICENSE)

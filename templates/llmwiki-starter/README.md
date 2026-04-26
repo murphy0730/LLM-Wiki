@@ -24,3 +24,5 @@ docs/   operating notes
 - Keep formulas when they matter
 - Add plain-language explanations after important formulas
 - Prefer durable pages over throwaway summaries
+
+If you copied this starter from a GitHub-downloaded archive, run shell scripts with `bash ./scripts/init_llmwiki.sh ...` because some archive-based installers do not preserve executable bits.
